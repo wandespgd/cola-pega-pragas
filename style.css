@@ -191,3 +191,23 @@ footer a{margin:0 6px}
 .player-wrap.parked .bigplay{width:48px;height:48px}
 .player-wrap.parked .bigplay span{display:none}
 .player-wrap.parked .bigplay svg{width:20px;height:20px}
+
+/* CTA: pulso sutil de escala + anel verde */
+.cta{animation:ctabeat 2.6s ease-in-out infinite}
+@keyframes ctabeat{0%,100%{transform:scale(1);box-shadow:0 14px 34px rgba(13,107,48,.28),0 0 0 0 rgba(13,107,48,.35),inset 0 1px 0 rgba(255,255,255,.3)}50%{transform:scale(1.035);box-shadow:0 16px 44px rgba(13,107,48,.5),0 0 0 12px rgba(13,107,48,0),inset 0 1px 0 rgba(255,255,255,.3)}}
+@media (prefers-reduced-motion:reduce){.cta{animation:none}}
+.cta:hover{animation-play-state:paused}
+
+/* Camada de cor por seção (verde = solução, vermelho = problema, âmbar = valor, verde escuro = decisão) */
+.full:has(#t5){background:#fdf1ef;box-shadow:inset 0 1px 0 #f3d2cd,inset 0 -1px 0 #f3d2cd}
+.full:has(#t5) .s-title{color:#7a160f}
+.full:has(#t9){background:#fff7e0;box-shadow:inset 0 1px 0 #f3e2a9,inset 0 -1px 0 #f3e2a9}
+.full:has(#t9) .s-title{color:#6b4a00}
+.full:has(#t13){background:var(--green-d)}
+.full:has(#t13) .s-title{color:#fff}
+.full:has(#t13) .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#e8f4ea}
+.full:has(#t13) .card b{color:#ffb4ab}
+.full:has(#t13) .card.yes{background:#fff;color:var(--ink);border-color:#fff}
+.full:has(#t13) .card.yes b{color:var(--green)}
+.kit .p{color:var(--green-d)}
+.stars{color:#f2a900}

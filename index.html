@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -211,7 +214,7 @@ const kitsBox=document.getElementById('kits');
 const best=Object.keys(KITS).reduce((a,n)=>KITS[n][0]/n<KITS[a][0]/a?n:a);
 Object.keys(KITS).forEach(n=>{
   const [p,o]=KITS[n];
-  const a=document.createElement('a');a.className='kit';a.href=CHECKOUT_URL;a.addEventListener('click',e=>{e.preventDefault();buy(n)});
+  const a=document.createElement('a');a.className='kit';a.href=CHECKOUT_BASE+n;a.addEventListener('click',e=>{e.preventDefault();buy(n)});
   a.innerHTML=`${n==best?'<span class="tag">Menor preço por placa</span>':''}<h3>Kit ${n} unidades</h3><span class="p">${brl(p)}</span><span class="o">${brl(o)}</span><span class="off">-${off(p,o)}%</span><span class="u">${brl(p/n)} por placa</span>`;
   kitsBox.append(a);
 });
